@@ -166,8 +166,15 @@ function handleContactForm() {
             return;
         }
 
-        // Success message
-        showNotification('Message sent successfully! I\'ll get back to you soon.', 'success');
+        const subject = encodeURIComponent(`Portfolio Contact Form - ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+        const emailLink = `mailto:hariharaprabhu2117@gmail.com?subject=${subject}&body=${body}`;
+        const whatsappLink = `https://wa.me/919159498776?text=${encodeURIComponent(`Hi Hari Hara Prabhu, this is ${name} (${email}).\n\n${message}`)}`;
+
+        window.location.href = emailLink;
+        window.open(whatsappLink, '_blank', 'noopener,noreferrer');
+
+        showNotification('Your message is ready to send to email or WhatsApp.', 'success');
         
         // Reset form
         form.reset();
@@ -358,8 +365,10 @@ function initializeProjectButtons() {
     document.querySelectorAll('.project-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            window.open('https://hariharaprabhu2117.github.io/calculator/', '_blank');
-            showNotification('Project demo would open in a new window', 'success');
+
+            const url = btn.getAttribute('data-url') || 'https://hariharaprabhu2117.github.io/calculator/';
+            window.open(url, '_blank', 'noopener,noreferrer');
+            showNotification('Opening project demo in a new tab', 'success');
         });
     });
 }
