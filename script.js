@@ -358,6 +358,7 @@ function initializeProjectButtons() {
     document.querySelectorAll('.project-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
+            window.open('https://hariharaprabhu2117.github.io/calculator/', '_blank');
             showNotification('Project demo would open in a new window', 'success');
         });
     });
